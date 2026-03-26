@@ -1,0 +1,272 @@
+/* ── Sensor Grid ─────────────────────────────────── */
+.sensor-grid {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  animation: fadeIn 0.3s ease;
+}
+
+.sg-header {
+  margin-bottom: 16px;
+}
+
+.sg-header h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.sg-dimensions {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sg-sep {
+  color: var(--text-muted);
+}
+
+/* ── Cross Section ────────────────────────────────── */
+.sg-cross-section {
+  display: flex;
+  gap: 12px;
+  position: relative;
+}
+
+.sg-cross-label {
+  display: none;
+}
+
+.sg-layers {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ── Layer Row ────────────────────────────────────── */
+.sg-layer {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sg-layer:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-light);
+}
+
+.sg-layer.active {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.sg-layer-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.sg-layer-name {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.sg-sensor-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ── Sensor Ball ──────────────────────────────────── */
+.sg-sensor-ball {
+  width: 52px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--ball-color);
+  background: var(--ball-bg);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+.sg-sensor-ball:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 12px var(--ball-bg);
+  z-index: 2;
+}
+
+.sg-sensor-ball.selected {
+  transform: scale(1.08);
+  box-shadow: 0 0 0 2px var(--ball-color);
+}
+
+.sg-sensor-ball.faulty {
+  animation: pulse-critical 2.5s ease-in-out infinite;
+}
+
+.ball-code {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--ball-color);
+}
+
+/* ── Depth Axis ───────────────────────────────────── */
+.sg-depth-axis {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 50px;
+  padding: 8px 0;
+}
+
+.sg-depth-line {
+  width: 1px;
+  flex: 1;
+  background: linear-gradient(to bottom, var(--text-muted), var(--border-color));
+  margin: 4px 0;
+}
+
+.sg-depth-label {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.2;
+  writing-mode: horizontal-tb;
+}
+
+/* ── Selected Sensor Detail ───────────────────────── */
+.sg-detail {
+  margin-top: 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--detail-color);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  animation: fadeIn 0.2s ease;
+}
+
+.sg-detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.sg-detail-header > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sg-detail-code {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--detail-color);
+}
+
+.sg-detail-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.sg-detail-close:hover {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.sg-detail-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sg-detail-reading {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.sg-reading-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sg-reading-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sg-reading-value {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.sg-reading-value.crit {
+  color: var(--critical);
+}
+
+.sg-reading-value.warn {
+  color: var(--warning);
+}
+
+/* ── Faulty Warning ───────────────────────────────── */
+.sg-detail-warning {
+  background: var(--maintenance-bg);
+  border: 1px solid var(--maintenance-border);
+  color: var(--maintenance);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+/* ── Legend ────────────────────────────────────────── */
+.sg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+}
+
+.sg-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.sg-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}

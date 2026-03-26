@@ -1,0 +1,120 @@
+.pile-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+  width: 100%;
+  font-family: inherit;
+  color: inherit;
+  animation: fadeIn 0.3s ease both;
+}
+
+.pile-card:nth-child(2) { animation-delay: 0.05s; }
+.pile-card:nth-child(3) { animation-delay: 0.1s; }
+.pile-card:nth-child(4) { animation-delay: 0.15s; }
+
+.pile-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-light);
+  box-shadow: var(--shadow-card);
+}
+
+.pile-card.selected {
+  box-shadow: var(--shadow-elevated);
+}
+
+.pile-card.status-border-ok.selected { border-color: var(--ok); }
+.pile-card.status-border-warning.selected { border-color: var(--warning); }
+.pile-card.status-border-critical.selected { border-color: var(--critical); }
+
+/* ── Card Sections ────────────────────────────────── */
+.pc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.pc-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+/* ── Readings Grid ────────────────────────────────── */
+.pc-readings {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.pc-reading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pc-label {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pc-value {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.pc-value.crit { color: var(--critical); }
+.pc-value.warn { color: var(--warning); }
+
+/* ── Problem Summary ──────────────────────────────── */
+.pc-problem {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--warning);
+  margin-bottom: 12px;
+}
+
+.pile-card.status-border-critical .pc-problem {
+  background: var(--critical-bg);
+  border-color: var(--critical-border);
+  color: var(--critical);
+}
+
+.pc-problem svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ── Footer ───────────────────────────────────────── */
+.pc-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.pc-footer svg {
+  transition: transform 0.2s ease;
+}
+
+.pc-footer svg.rotated {
+  transform: rotate(180deg);
+}

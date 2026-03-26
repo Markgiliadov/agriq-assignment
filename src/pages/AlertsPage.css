@@ -1,0 +1,256 @@
+.alerts-page {
+  animation: fadeIn 0.3s ease;
+}
+
+.ap-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.ap-header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.ap-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.ap-counts {
+  display: flex;
+  gap: 8px;
+}
+
+.ap-count {
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ap-count.critical {
+  background: var(--critical-bg);
+  color: var(--critical);
+  border: 1px solid var(--critical-border);
+}
+
+.ap-count.warning {
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid var(--warning-border);
+}
+
+.ap-count.maintenance {
+  background: var(--maintenance-bg);
+  color: var(--maintenance);
+  border: 1px solid var(--maintenance-border);
+}
+
+.ap-count-num {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+/* ── Alert List ───────────────────────────────────── */
+.ap-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Alert Card ───────────────────────────────────── */
+.ap-card {
+  display: flex;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  animation: slideIn 0.3s ease both;
+  transition: all 0.15s ease;
+}
+
+.ap-card:hover {
+  border-color: var(--border-light);
+  box-shadow: var(--shadow-card);
+}
+
+.ap-card.acked {
+  opacity: 0.55;
+}
+
+/* Severity strip */
+.ap-strip {
+  width: 5px;
+  flex-shrink: 0;
+}
+
+.severity-critical .ap-strip { background: var(--critical); }
+.severity-warning .ap-strip { background: var(--warning); }
+.severity-maintenance .ap-strip { background: var(--maintenance); }
+
+.ap-content {
+  flex: 1;
+  padding: 18px 20px;
+}
+
+/* ── Top Row ──────────────────────────────────────── */
+.ap-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.ap-top-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ap-pile {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.ap-time {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+/* ── Sensor Details ───────────────────────────────── */
+.ap-sensors {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-sm);
+}
+
+.ap-sensor-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ap-detail-label {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ap-detail-value {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.ap-detail-value.crit { color: var(--critical); }
+.ap-detail-value.warn { color: var(--warning); }
+
+/* ── Description ──────────────────────────────────── */
+.ap-desc {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+}
+
+/* ── Action Box ───────────────────────────────────── */
+.ap-action-box {
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  margin-bottom: 14px;
+}
+
+.ap-action-box.action-critical {
+  background: var(--critical-bg);
+  border: 1px solid var(--critical-border);
+}
+
+.ap-action-box.action-warning {
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+}
+
+.ap-action-box.action-maintenance {
+  background: var(--maintenance-bg);
+  border: 1px solid var(--maintenance-border);
+}
+
+.ap-action-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.action-critical .ap-action-header { color: var(--critical); }
+.action-warning .ap-action-header { color: var(--warning); }
+.action-maintenance .ap-action-header { color: var(--maintenance); }
+
+.ap-action-box p {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+/* ── Footer ───────────────────────────────────────── */
+.ap-footer {
+  display: flex;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+}
+
+.ap-ack-btn {
+  padding: 8px 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-light);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ap-ack-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+.ap-acked-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ok);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+@media (max-width: 800px) {
+  .ap-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .ap-sensors {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
